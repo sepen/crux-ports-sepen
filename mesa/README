@@ -16,6 +16,8 @@ NOTES
         prtdir /usr/ports/sepen
         prtdir /usr/ports/xorg
 
+    For 32-bit applications use sepen/mesa-32 as well.
+
     Read xorg/mesa/README.md for the rest of the notes.
 
 

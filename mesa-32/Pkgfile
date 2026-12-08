@@ -1,0 +1,73 @@
+# Description: Mesa 3D Graphics Library
+# URL: https://www.mesa3d.org/
+# Maintainer: Jose Beneyto, sepen at crux-arm dot nu
+# Depends on: elfutils-32 expat-32 libdrm-32 libglvnd-32 llvm-32 mesa xorg-libxdamage-32 xorg-libxrandr-32 xorg-libxshmfence-32 xorg-libxvmc-32 xorg-libxxf86vm-32
+# Optional: clang-32 glslang mesa-libclc libva-32 spirv-llvm-translator-32 vulkan-loader-32 wayland-protocols
+
+name=mesa-32
+version=26.3.1
+release=1
+source=(https://archive.mesa3d.org/mesa-$version.tar.xz
+    x86-linux-gnu x86-linux-gnu-ccache)
+
+build() {
+    export PKG_CONFIG_LIBDIR='/usr/lib32/pkgconfig:/usr/share/pkgconfig'
+
+    prt-get isinst ccache && local _cross_file='x86-linux-gnu-ccache' || local _cross_file='x86-linux-gnu'
+
+    prt-get isinst directx-headers-32 && PKGMK_MESA_GALLIUM+='d3d12,'
+    prt-get isinst clang-32 mesa-libclc && PKGMK_MESA_GALLIUM+='crocus,'
+    prt-get isinst clang-32 mesa-libclc rust-bindgen spirv-llvm-translator-32 && PKGMK_MESA+=' -D gallium-rusticl=true'
+    prt-get isinst libunwind-32 && PKGMK_MESA+=' -D libunwind=enabled'
+    prt-get isinst libva-32 && PKGMK_MESA+=' -D gallium-va=enabled' || PKGMK_MESA+=' -D gallium-va=disabled'
+    prt-get isinst lm_sensors-32 && PKGMK_MESA+=' -D lmsensors=enabled'
+    if prt-get isinst vulkan-loader-32; then
+        prt-get isinst cbindgen clang-32 mesa-libclc rust-bindgen spirv-llvm-translator-32 && PKGMK_MESA_VULKAN_DRIVERS+='nouveau,'
+        prt-get isinst directx-headers-32 spirv-llvm-translator-32 && PKGMK_MESA_VULKAN_DRIVERS+='microsoft-experimental,'
+        prt-get isinst glslang && PKGMK_MESA_VULKAN_DRIVERS+='amd,' PKGMK_MESA_VULKAN_LAYERS+='overlay,'
+        prt-get isinst clang-32 glslang mesa-libclc lua python3-ply spirv-llvm-translator-32 && PKGMK_MESA_VULKAN_DRIVERS+='intel,' PKGMK_MESA_VULKAN_LAYERS+='intel-nullhw,'
+        prt-get isinst clang-32 spirv-llvm-translator-32 && PKGMK_MESA_VULKAN_DRIVERS+='intel_hasvk,'
+        VULKAN_DRIVERS=${PKGMK_MESA_VULKAN_DRIVERS#,}virtio
+        PKGMK_MESA_GALLIUM+='zink,'
+    else
+        VULKAN_DRIVERS=""
+        VULKAN_LAYERS=""
+    fi
+    prt-get isinst wayland-32 && PKGMK_MESA_PLATFORMS+='wayland'
+    ## for future references
+    #prt-get isinst xorg-libxdamage-32 xorg-libxrandr-32 xorg-libxshmfence-32 xorg-libxvmc-32 xorg-libxxf86vm-32 && PKGMK_MESA_PLATFORMS+=',x11'
+    PKGMK_MESA_PLATFORMS+=',x11'
+
+    printf '%s' "$version-$release" > mesa-$version/VERSION
+
+    meson setup mesa-$version build $PKGMK_MESA \
+        --cross-file=$SRC/$_cross_file \
+        --prefix=/usr \
+        --libdir=/usr/lib32 \
+        --sysconfdir=/etc \
+        --buildtype=plain \
+        -D b_lto=false \
+        -D b_pie=true \
+        -D egl=enabled \
+        -D llvm=enabled \
+        -D shared-llvm=enabled \
+        -D gbm=enabled \
+        -D gles1=disabled \
+        -D gles2=enabled \
+        -D glx=dri \
+        -D gallium-drivers=${PKGMK_MESA_GALLIUM}nouveau,r300,r600,radeonsi,svga,virgl,i915,iris \
+        -D platforms=${PKGMK_MESA_PLATFORMS#,} \
+        -D shared-glapi=enabled \
+        -D video-codecs=all \
+        -D glvnd=enabled \
+        -D vulkan-drivers=$VULKAN_DRIVERS \
+        -D vulkan-layers=$VULKAN_LAYERS
+
+    meson compile -C build -j ${JOBS:-1}
+    DESTDIR=$PKG meson install -C build
+
+    # indirect rendering symlink
+    ln -s libGLX_mesa.so.0 $PKG/usr/lib32/libGLX_indirect.so.0
+    rm -r $PKG/usr/{include,share/{drirc.d,glvnd}}
+    rm -rf $PKG/usr/{bin,share/vulkan/{explicit_layer.d,implicit_layer.d}}
+}

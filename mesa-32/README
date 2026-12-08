@@ -1,0 +1,16 @@
+README for mesa-32
+
+
+NOTES
+
+    Same port as compat-32/mesa-32, with the iris Gallium driver always
+    built, so 32-bit applications (Wine, Steam, old games) also get
+    /usr/lib32/dri/iris_dri.so. compat-32/mesa-32 only builds iris (and
+    crocus) when clang-32 and mesa-libclc are installed.
+
+    It is the 32-bit counterpart of sepen/mesa. Put this repository before
+    compat-32 and xorg in /etc/prt-get.conf so both are taken from here:
+
+        prtdir /usr/ports/sepen
+        prtdir /usr/ports/compat-32
+        prtdir /usr/ports/xorg
