@@ -5,13 +5,13 @@
 # Optional: cbindgen directx-headers glslang mesa-libclc libdisplay-info libunwind libva lm_sensors lua python3-ply rust-bindgen spirv-llvm-translator vulkan-loader wayland-protocols
 
 name=mesa
-version=26.2.5
+version=26.3.1
 release=1
 source=(https://archive.mesa3d.org/$name-$version.tar.xz)
 
 build() {
     prt-get isinst directx-headers && PKGMK_MESA_GALLIUM+='d3d12,'
-    prt-get isinst mesa-libclc && PKGMK_MESA_GALLIUM+='crocus,iris,'
+    prt-get isinst mesa-libclc && PKGMK_MESA_GALLIUM+='crocus,'
     prt-get isinst mesa-libclc rust-bindgen && PKGMK_MESA+=' -D gallium-rusticl=true'
     prt-get isinst libdisplay-info && PKGMK_MESA+=' -D display-info=enabled'
     prt-get isinst libunwind && PKGMK_MESA+=' -D libunwind=enabled'
