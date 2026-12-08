@@ -1,5 +1,6 @@
 d:siji-ng
 d:opentyrian
+d:mesa-32
 d:celluloid
 d:scrot
 d:libfm
@@ -51,6 +52,12 @@ f:e5e9a84733c9123ca075611a248b8e34:siji-ng/.footprint
 f:d745924bd1be6ec9c14b0315271aab5a:opentyrian/.md5sum
 f:82e3b44438938000a228f3f43ba27dc9:opentyrian/Pkgfile
 f:eb4e861da0690f5cbf602f9538cbcf4a:opentyrian/.footprint
+f:a9f705596c0c27a1f035fb6bc58785cf:mesa-32/.md5sum
+f:6f3420f6f2af7fcd907b697e717b5bf5:mesa-32/x86-linux-gnu
+f:e919f7e1418806dd6e7b43ed03e5bfe5:mesa-32/Pkgfile
+f:082688a33e20b8bca632471abb89185a:mesa-32/x86-linux-gnu-ccache
+f:c9a0fdee766d3a5d879734ac223dfdd3:mesa-32/.footprint
+f:0b7ad4abdb8ba887f133e87f4779ab48:mesa-32/README
 f:8a85a857a01b91ffbe90f9c74a691bff:celluloid/.md5sum
 f:23c31b31122b7b28715f25c83f0bbf1a:celluloid/Pkgfile
 f:de8bfd758a67959a31d1b448b8c00234:celluloid/post-install
@@ -105,7 +112,7 @@ f:a61c254783b187231b8c794f716de7a9:terminator/README
 f:bfaf18fce094c6ab7ae7f01a822a2b06:mesa/.md5sum
 f:626d0865b9c6eb033a3bab3eb9a58aa9:mesa/Pkgfile
 f:b361c2069419e0d2df966cf45af1a4f3:mesa/.footprint
-f:ce8701894d854e52192a71fa6edd1887:mesa/README
+f:39920edd98247ac47ba576d464fba12b:mesa/README
 f:3113ad29d3b6f552010fc77a719579cd:cpk/.md5sum
 f:aef451d50ef4aa1e03ff008a8dc2efc1:cpk/Pkgfile
 f:a78488102e95a707748c849dc43028a7:cpk/.footprint
