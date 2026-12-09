@@ -126,9 +126,9 @@ f:233aa22c7580c9190dd3b0a4592ac888:libfm-extra/.md5sum
 f:44c44b29f6434a412dfb89c3d2fa619e:libfm-extra/Pkgfile
 f:56ceb4b652d0241d8159f891da5dc9e5:libfm-extra/.footprint
 f:32f8ff1d4a6e556d69293030e1aee5e8:libfm-extra/disable-gtk-doc.diff
-f:053906bb7548374bc189e72def001bf1:clang-32/.md5sum
-f:051ba7e9abc686a43c158bbe3d01629d:clang-32/Pkgfile
-f:0150ab352472597095d16487a7cf06e6:clang-32/.footprint
+f:55567c48a07e169a622da82224843392:clang-32/.md5sum
+f:96fe3b6be7e92e5eb0813f9064f8c93c:clang-32/Pkgfile
+f:55af49ea1dcbd7c359e9698be1556020:clang-32/.footprint
 f:2efd0991fa55e818f9fc286b029b7da8:geany/.md5sum
 f:cca9924559baa2e6d542c41938d5d8b8:geany/Pkgfile
 f:593d2156d8cb686622ef5cf7454a6c5a:geany/.footprint
