@@ -4,7 +4,7 @@
 # Depends on: curl libarchive
 
 name=cpk
-version=0.4
+version=0.5
 release=1
 source=(https://github.com/sepen/cpk/releases/download/$version/$name-$version.tar.gz)
 
