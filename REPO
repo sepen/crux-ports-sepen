@@ -4,13 +4,11 @@ d:opentyrian
 d:freealut
 d:dosbox-x
 d:minivmac
-d:mesa
 d:plib
 d:p5-linux-desktopfiles
 d:p5-gtk3
 d:xmoto
 d:libmenu-cache
-d:mesa-32
 d:dosbox
 d:torcs
 d:pcmanfm
@@ -64,10 +62,6 @@ f:9edf349b1b5083283a16bd7d3297b984:minivmac/README
 f:87fa09a365c738ea4b3b679184f594fc:minivmac/Pkgfile
 f:befe6c3a9d6db6cb7ce4d3e4f314bfdb:minivmac/.footprint
 f:2d5825aad333696e0bc8976c3dfa8101:minivmac/.md5sum
-f:39920edd98247ac47ba576d464fba12b:mesa/README
-f:626d0865b9c6eb033a3bab3eb9a58aa9:mesa/Pkgfile
-f:b361c2069419e0d2df966cf45af1a4f3:mesa/.footprint
-f:bfaf18fce094c6ab7ae7f01a822a2b06:mesa/.md5sum
 f:a7ac6fc6e69f6c5ca1b0d5dab01a83bb:plib/Pkgfile
 f:52fc4d8406e006c42f2d30f97443c75e:plib/.footprint
 f:b975b4398b160e54efa48ee1c5caf6b6:plib/.md5sum
@@ -85,12 +79,6 @@ f:b2a1093ecc0e1fb0d5cb53d96bc22138:libmenu-cache/Pkgfile
 f:e83488cb82a20b905e851eef86a07f03:libmenu-cache/menu-cache-1.1.0-consolidated_fixes-1.patch
 f:02d6677f9f5e6d56871c9b16b5477314:libmenu-cache/.footprint
 f:8cf04e04445f9e25cdee2f810b1e23cd:libmenu-cache/.md5sum
-f:0b7ad4abdb8ba887f133e87f4779ab48:mesa-32/README
-f:e919f7e1418806dd6e7b43ed03e5bfe5:mesa-32/Pkgfile
-f:082688a33e20b8bca632471abb89185a:mesa-32/x86-linux-gnu-ccache
-f:c9a0fdee766d3a5d879734ac223dfdd3:mesa-32/.footprint
-f:6f3420f6f2af7fcd907b697e717b5bf5:mesa-32/x86-linux-gnu
-f:a9f705596c0c27a1f035fb6bc58785cf:mesa-32/.md5sum
 f:82879700ef443048d30ec39df37e44d6:dosbox/Pkgfile
 f:6ac7cc406ab9046d49bf3826ff37509e:dosbox/.footprint
 f:9aa7f4ddb684aef444829b71eafa6688:dosbox/.md5sum
