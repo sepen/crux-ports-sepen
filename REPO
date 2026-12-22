@@ -117,9 +117,9 @@ f:91e63bb9b4f0ada30d1e2530c9f57245:mirage/Pkgfile
 f:55d77144d4e5d5d0b48079c29b2a1ddb:mirage/.footprint
 f:ff12f78fe7dafb48b48b76abdf3794f9:mirage/mirage.patch
 f:ee4344186a4386791928d56379871bfe:mirage/.md5sum
-f:ea6d41203ee4b3b9c940aff8d8b14484:cpk/Pkgfile
-f:51c85ad51fa631e5e9f4a187bc7c4e22:cpk/.footprint
-f:92f0fe673f1370bfea1565b5761066a6:cpk/.md5sum
+f:e0f2cb565028f04a3c2a0f95e75015c0:cpk/Pkgfile
+f:280af5a9a84e7af31f2e5d0fde25909c:cpk/.footprint
+f:e65095cf35df612c5377628e3ee6ef41:cpk/.md5sum
 f:d3f311fdeab9ef31531e8a1fb0a3d23c:apulse/Pkgfile
 f:744aa37f34fb14d56a4cbb31a334e094:apulse/.footprint
 f:6373eb46523b3851385f58a27fb63e8f:apulse/.md5sum
