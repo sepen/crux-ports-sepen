@@ -20,6 +20,7 @@ d:cpufetch
 d:scrot
 d:tigervnc
 d:mirage
+d:lshw
 d:cpk
 d:apulse
 d:terminator
@@ -117,6 +118,9 @@ f:91e63bb9b4f0ada30d1e2530c9f57245:mirage/Pkgfile
 f:55d77144d4e5d5d0b48079c29b2a1ddb:mirage/.footprint
 f:ff12f78fe7dafb48b48b76abdf3794f9:mirage/mirage.patch
 f:ee4344186a4386791928d56379871bfe:mirage/.md5sum
+f:7f0c8f73b0b7df2f3c2bc39226c99ec4:lshw/Pkgfile
+f:a074472880e4c59af65015d9e91aac16:lshw/.footprint
+f:3e55a2dc10bbec6c8fbd17b1ed168d3b:lshw/.md5sum
 f:e0f2cb565028f04a3c2a0f95e75015c0:cpk/Pkgfile
 f:280af5a9a84e7af31f2e5d0fde25909c:cpk/.footprint
 f:e65095cf35df612c5377628e3ee6ef41:cpk/.md5sum
