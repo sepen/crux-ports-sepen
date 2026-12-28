@@ -1,0 +1,26 @@
+# Description: Hardware lister, detailed information on the machine configuration
+# URL: https://github.com/lyonel/lshw
+# Maintainer: Jose Beneyto, sepen at crux-arm dot nu
+# Depends on: pciutils usbutils
+
+name=lshw
+version=B.02.20.18
+release=1
+_commit=48dcadf9150f752521756daafdc078f73fe93505
+source=(https://github.com/lyonel/lshw/archive/$_commit/$name-$version.tar.gz)
+
+build() {
+  cd $name-$_commit
+
+  # pci.ids and usb.ids come from pciutils and usbutils,
+  # oui.txt and manuf.txt are not used by the program
+  make \
+    VERSION=$version \
+    RPM_OPT_FLAGS="$CXXFLAGS" \
+    NO_VERSION_CHECK=1 \
+    DATAFILES="pnp.ids pnpid.txt" \
+    DESTDIR=$PKG \
+    install
+
+  rm -r $PKG/usr/share/locale
+}
